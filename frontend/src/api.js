@@ -1,4 +1,8 @@
-const API_URL = import.meta.env.VITE_API_URL;
+const API_URL = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '');
+
+if (!API_URL) {
+  throw new Error('VITE_API_URL must be set to the backend API URL.');
+}
 
 const request = async (path, options = {}) => {
   const response = await fetch(`${API_URL}/api${path}`, {
