@@ -6,7 +6,11 @@ import statsRoutes from './routes/statsRoutes.js';
 import { errorHandler, notFound } from './middleware/errorHandler.js';
 
 const app = express();
-const allowedOrigins = [process.env.CLIENT_URL, 'http://localhost:5173'].filter(Boolean);
+const clientOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+const allowedOrigins = [...clientOrigins, 'http://localhost:5173'];
 
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
