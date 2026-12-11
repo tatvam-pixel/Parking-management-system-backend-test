@@ -28,7 +28,6 @@ const Admin = ({ isAdmin, token, slots, loading, error, refreshSlots, onLogin, o
     setMessage(null);
     try {
       const { token: newToken } = await loginAdmin(password);
-      sessionStorage.setItem('adminToken', newToken);
       setPassword('');
       onLogin(newToken);
       setMessage({ type: 'success', text: 'Logged in as admin.' });

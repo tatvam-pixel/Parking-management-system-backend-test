@@ -1,18 +1,8 @@
-import jwt from 'jsonwebtoken';
+import requireAuth from './requireAuth.js';
 
-const requireAdmin = (req, res, next) => {
-  const authorization = req.headers.authorization;
-
-  if (!authorization?.startsWith('Bearer ')) {
-    return res.status(401).json({ success: false, message: 'Admin authorization token is required.' });
-  }
-
-  try {
-    req.admin = jwt.verify(authorization.slice(7), process.env.JWT_SECRET);
-    next();
-  } catch (error) {
-    res.status(401).json({ success: false, message: 'Admin authorization token is invalid or expired.' });
-  }
-};
+const requireAdmin = (req, res, next) => requireAuth(req, res, () => {
+  if (req.auth.role !== 'admin') return res.status(403).json({ success: false, message: 'Admin access is required.' });
+  next();
+});
 
 export default requireAdmin;

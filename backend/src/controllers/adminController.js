@@ -21,7 +21,7 @@ const login = (req, res) => {
     return res.status(401).json({ success: false, message: 'Incorrect admin password.' });
   }
 
-  const token = jwt.sign({ role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '2h' });
+  const token = jwt.sign({ sub: 'admin', role: 'admin' }, process.env.JWT_SECRET, { expiresIn: '2h' });
   res.json({ success: true, data: { token } });
 };
 
