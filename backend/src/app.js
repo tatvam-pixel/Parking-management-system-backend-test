@@ -1,5 +1,6 @@
 import cors from 'cors';
 import express from 'express';
+import adminRoutes from './routes/adminRoutes.js';
 import parkingRoutes from './routes/parkingRoutes.js';
 import slotRoutes from './routes/slotRoutes.js';
 import statsRoutes from './routes/statsRoutes.js';
@@ -21,7 +22,7 @@ const corsOptions = {
     callback(new Error('Origin not allowed by CORS.'));
   },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-  allowedHeaders: ['Content-Type']
+  allowedHeaders: ['Content-Type', 'Authorization']
 };
 
 app.use(cors(corsOptions));
@@ -29,6 +30,7 @@ app.use(express.json());
 
 app.get('/', (req, res) => res.json({ success: true, data: { message: 'Parking API is running. See /api/health' } }));
 app.get('/api/health', (req, res) => res.json({ success: true, data: { message: 'Parking API is running.' } }));
+app.use('/api/admin', adminRoutes);
 app.use('/api/slots', slotRoutes);
 app.use('/api/parking', parkingRoutes);
 app.use('/api/stats', statsRoutes);
