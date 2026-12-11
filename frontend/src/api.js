@@ -6,8 +6,8 @@ if (!API_URL) {
 
 const request = async (path, options = {}) => {
   const response = await fetch(`${API_URL}/api${path}`, {
-    headers: { 'Content-Type': 'application/json', ...options.headers },
-    ...options
+    ...options,
+    headers: { 'Content-Type': 'application/json', ...options.headers }
   });
   const result = await response.json();
 
@@ -23,9 +23,9 @@ const request = async (path, options = {}) => {
 export const getHealth = () => request('/health');
 export const getStats = () => request('/stats');
 export const getSlots = () => request('/slots');
-const adminRequest = (path, token, options) => request(path, { ...options, headers: { Authorization: `Bearer ${token}` } });
-export const createSlot = (slotNumber, token) => adminRequest('/slots', token, { method: 'POST', body: JSON.stringify({ slotNumber }) });
-export const updateSlot = (id, slotNumber, token) => adminRequest(`/slots/${id}`, token, { method: 'PUT', body: JSON.stringify({ slotNumber }) });
+const adminRequest = (path, token, options) => request(path, { ...options, headers: { ...options.headers, Authorization: `Bearer ${token}` } });
+export const createSlot = (slotNumber, token) => adminRequest('/slots', token, { method: 'POST', body: JSON.stringify({ slotNumber: slotNumber.trim() }) });
+export const updateSlot = (id, slotNumber, token) => adminRequest(`/slots/${id}`, token, { method: 'PUT', body: JSON.stringify({ slotNumber: slotNumber.trim() }) });
 export const deleteSlot = (id, token) => adminRequest(`/slots/${id}`, token, { method: 'DELETE' });
 export const enterParking = (entry) => request('/parking/entry', { method: 'POST', body: JSON.stringify(entry) });
 export const exitParking = (slotId) => request(`/parking/exit/${slotId}`, { method: 'POST' });
